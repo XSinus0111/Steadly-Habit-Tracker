@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    /* Apply the saved theme and language before the first paint, so there is never a flash of the wrong colors. Mirrors js/prefs.js. */
+    (function () { try {
+      var p = JSON.parse(localStorage.getItem('steadily:prefs') || '{}'), t = p.theme || 'system', r = document.documentElement;
+      r.dataset.theme = (t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)) ? 'dark' : 'light';
+      r.dataset.themePref = t;
+      if (p.lang) r.lang = p.lang;
+    } catch (e) {} })();
+  </script>
+  <title>Design foundation · Steadily</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/styleguide.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <main class="app-main"><div class="sg" id="sg"></div></main>
+  <script type="module" src="../js/styleguide.js"></script>
+</body>
+</html>

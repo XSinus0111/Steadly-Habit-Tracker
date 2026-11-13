@@ -1,0 +1,233 @@
+/* ==========================================================================
+   DASHBOARD — page-specific compositions. Mobile-first (390 reference);
+   desktop (1440 reference) overrides live in responsive.css.
+   ========================================================================== */
+
+/* ---------- Page header (mobile) ---------------------------------------- */
+.mobile-header { display: flex; flex-direction: column; gap: var(--space-4); }
+.mobile-header__top { display: flex; align-items: center; justify-content: space-between; }
+.mobile-header__greeting { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+
+/* ---------- Page header (desktop) --------------------------------------- */
+.page-header { align-items: flex-start; justify-content: space-between; gap: var(--space-6); }
+.page-header__text { display: flex; flex-direction: column; gap: var(--space-1); }
+.page-header__actions { display: flex; align-items: center; gap: var(--space-4); }
+.page-header__date { display: inline-flex; align-items: center; gap: var(--space-2); }
+
+/* ---------- Stat cards (desktop only) ----------------------------------- */
+.stat-grid { display: grid; gap: var(--stat-card-gap); grid-template-columns: repeat(auto-fit, minmax(var(--layout-card-min-width), 1fr)); }
+.stat-card { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--stat-card-padding); }
+.stat-card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.stat-card__label { font-size: var(--text-label-size); line-height: var(--text-label-line); font-weight: var(--text-label-weight); color: var(--color-text-secondary); }
+.stat-card__icon { color: var(--color-primary); }
+.stat-card__value { display: flex; align-items: baseline; gap: var(--space-2); }
+.stat-card__number { font-size: var(--text-h1-size); line-height: var(--text-h1-line); font-weight: var(--font-weight-medium); }
+.stat-card__value--positive .stat-card__number { color: var(--color-secondary); }
+.stat-card__unit { color: var(--color-text-secondary); font-size: var(--text-body-size); line-height: var(--text-body-line); }
+.stat-card__note { font-size: var(--text-caption-size); line-height: var(--text-caption-line); color: var(--color-text-secondary); }
+
+/* ---------- Hero progress card (mobile only) ---------------------------- */
+.hero-card {
+  display: flex; flex-direction: column; gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--color-primary); color: var(--color-on-primary);
+  border-radius: var(--radius-feature);
+}
+.hero-card__main { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.hero-card__count { font-size: var(--text-h1-size); line-height: var(--text-h1-line); font-weight: var(--font-weight-regular); }
+.hero-card__message { display: flex; align-items: center; gap: var(--space-2); padding-block-start: var(--space-3); border-block-start: 1px solid var(--hero-track); }
+
+.ring { position: relative; width: var(--ring-size-hero); height: var(--ring-size-hero); flex: none; }
+.ring__svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring__track, .ring__fill { fill: none; stroke-width: var(--ring-stroke); }
+.ring__track { stroke: var(--hero-track); }
+.ring { border-radius: 50%; }
+.ring__fill  { stroke: var(--color-on-primary); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc((100 - var(--value, 0)) * 1px); }   /* pathLength="100": 1px = 1% */
+.ring__label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ring__value { font-size: var(--text-h2-size); line-height: var(--text-h2-line); font-weight: var(--font-weight-regular); }
+
+/* ---------- Layout columns ---------------------------------------------- */
+.dashboard-layout { display: flex; flex-direction: column; gap: var(--section-gap); }
+.dashboard-layout__col { display: contents; }          /* mobile: single interleaved column */
+.habits { order: 1; } .week { order: 2; } .streak-card { order: 3; } .achievements { order: 4; }
+
+/* ---------- Today's Habits --------------------------------------------- */
+.habits { display: flex; flex-direction: column; gap: var(--space-4); }
+.habits__header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.habits__header .text-h3 { margin-inline-end: auto; }
+.habits__panel { background: none; border: 0; padding: 0; }
+
+.habits__summary { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) var(--space-4); background: var(--color-accent); border-radius: var(--radius-control); }
+.habits__summary-row { display: flex; justify-content: space-between; color: var(--color-secondary); }
+
+/* Habit rows: one soft card per habit. [symbol] [title + meta] [⋮ menu] [round check] */
+.habits__list { display: flex; flex-direction: column; gap: var(--space-3); }
+.habit {
+  --habit-row-bg: var(--color-surface);
+  position: relative;
+  display: grid; grid-template-columns: var(--habit-symbol-size) minmax(0, 1fr) auto auto;
+  align-items: center; gap: var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  background: var(--habit-row-bg); border: var(--border-card); border-radius: var(--habit-row-radius);
+}
+.habit__symbol { display: grid; place-items: center; width: var(--habit-symbol-size); height: var(--habit-symbol-size); border-radius: 50%; background: var(--color-habit-symbol-bg); color: var(--color-secondary); }
+.habit__symbol .icon { width: 44%; height: 44%; stroke-width: 2; }   /* bolder, as in the reference */
+.habit__body { min-width: 0; }
+.habit__name { font-size: var(--text-subtitle-size); line-height: var(--text-subtitle-line); font-weight: var(--font-weight-semibold); overflow-wrap: anywhere; }
+.habit__meta { font-size: var(--text-caption-size); line-height: var(--text-caption-line); color: var(--color-text-secondary); }
+
+.habit__action { display: grid; place-items: center; width: var(--habit-action-target); height: var(--habit-action-target); border-radius: 50%; }
+.habit__check {
+  display: grid; place-items: center;
+  width: var(--habit-check-size); height: var(--habit-check-size);
+  border-radius: 50%; background: var(--color-habit-todo-bg); color: var(--color-text-muted);
+}
+.habit__check .icon { width: 42%; height: 42%; stroke-width: 2; }
+.habit--done .habit__check { background: var(--color-habit-done); color: var(--color-on-habit-done); }
+
+.habits__footer { margin-block-start: var(--space-3); display: flex; align-items: center; justify-content: space-between; border-block-start: var(--border-card); }
+.habits__note { display: inline-flex; align-items: center; gap: var(--space-2); }
+
+/* ---------- Weekly progress -------------------------------------------- */
+.week { display: flex; flex-direction: column; gap: var(--space-4); }
+.week__header {
+  display: grid; align-items: center; gap: var(--space-1) var(--space-3);
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "title average" "range range";
+}
+.week__title { grid-area: title; } .week__range { grid-area: range; } .week__average { grid-area: average; color: var(--color-secondary); font-weight: var(--font-weight-semibold); } .week__more { grid-area: more; }
+
+.week-chart { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-1); }
+.week-chart__day { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
+.week-chart__hit { display: flex; justify-content: center; width: 100%; min-width: var(--target-min); border-radius: var(--radius-small); }
+.week-chart__value, .week-chart__label, .week-chart__date { font-size: var(--text-caption-size); line-height: var(--text-caption-line); color: var(--color-text-secondary); }
+.week-chart__track { display: block; width: var(--chart-bar-width); height: var(--chart-track-height); border-radius: var(--radius-small); background: var(--color-progress-track); overflow: hidden; }
+.week-chart__fill { display: block; width: 100%; height: 100%; background: var(--green-300); border-radius: var(--radius-small); transform: translateY(calc((100 - var(--value, 0)) * 1%)); }
+.week-chart__day--today :is(.week-chart__value, .week-chart__label, .week-chart__date) { color: var(--color-secondary); font-weight: var(--font-weight-semibold); }
+.week-chart__day--today .week-chart__fill { background: var(--color-primary); }
+.week-chart__today-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--color-primary); }
+
+.week__legend { display: flex; align-items: center; gap: var(--space-2); }
+.week__legend-dot { width: var(--dot-size); height: var(--dot-size); border-radius: 50%; background: var(--color-primary); }
+
+/* ---------- Streak card (mobile only) ----------------------------------- */
+.streak-card { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-5); background: var(--color-accent); border-radius: var(--radius-card); }
+.streak-card__icon { display: grid; place-items: center; width: var(--space-12); height: var(--space-12); border-radius: var(--radius-control); background: var(--color-surface); color: var(--color-secondary); }
+.streak-card__icon .icon { width: var(--space-6); height: var(--space-6); }
+.streak-card__headline { font-size: var(--text-h2-size); line-height: var(--text-h2-line); font-weight: var(--font-weight-medium); }
+
+/* ---------- Achievements ------------------------------------------------ */
+.achievements { display: flex; flex-direction: column; gap: var(--space-4); }
+.achievements__header { display: flex; align-items: center; justify-content: space-between; }
+.achievements__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); align-items: start; }
+
+.achievement { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4); background: var(--color-surface); border: var(--border-card); border-radius: var(--radius-card); }
+.achievement__top { display: flex; justify-content: space-between; margin-block-end: var(--space-2); }
+.achievement__icon { display: grid; place-items: center; width: var(--avatar-medium); height: var(--avatar-medium); border-radius: var(--radius-control); background: var(--color-accent); color: var(--color-secondary); }
+.achievement__earned-mark { display: none; }
+.achievement__title { font-size: var(--text-body-size); line-height: var(--text-label-line); font-weight: var(--font-weight-semibold); }
+.achievement__note { font-size: var(--text-caption-size); line-height: var(--text-caption-line); color: var(--color-text-secondary); }
+.achievement--locked { background: var(--color-background); border-color: transparent; }
+.achievement--locked .progress { margin-block-start: var(--space-2); }
+.achievement--locked .achievement__icon { background: transparent; color: var(--color-text-secondary); }
+
+/* ---------- Monthly activity (desktop only) ------------------------------ */
+.month { display: flex; flex-direction: column; gap: var(--space-3); }
+.month__nav { display: flex; align-items: center; justify-content: space-between; }
+
+.calendar { display: flex; flex-direction: column; gap: var(--space-2); }
+.calendar__weekdays, .calendar__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--calendar-gap); }
+.calendar__weekdays li { text-align: center; }
+.calendar__grid > :first-child { grid-column-start: var(--start, 1); }
+.calendar__cell {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  height: var(--calendar-cell-height); border-radius: var(--radius-small);
+  font-size: var(--text-caption-size); line-height: var(--text-caption-line); font-variant-numeric: tabular-nums;
+}
+.calendar__cell--level-0 { background: var(--color-cal-level-0); color: var(--color-text-secondary); }
+.calendar__cell--level-1 { background: var(--color-cal-level-1); color: var(--color-secondary); }
+.calendar__cell--level-2 { background: var(--color-cal-level-2); color: var(--color-on-level-2); }
+.calendar__cell--level-3 { background: var(--color-cal-level-3); color: var(--color-on-primary); }
+.calendar__cell--level-4 { background: var(--color-cal-level-4); color: var(--color-on-secondary); }
+.calendar__cell--future { background: var(--color-border); color: var(--color-text-muted); }   /* [PROVISIONAL] "future" fill */
+.calendar__cell--today { background: var(--color-cal-level-2); border: 2px solid var(--color-secondary); color: var(--color-on-level-2); font-weight: var(--font-weight-semibold); }
+.calendar__today-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--color-secondary); }
+
+.calendar__legend { display: flex; align-items: center; justify-content: space-between; padding-block-start: var(--space-2); }
+.calendar__scale { display: inline-flex; align-items: center; gap: var(--space-1); }
+.calendar__swatch { width: var(--space-3); height: var(--space-3); border-radius: calc(var(--radius-small) / 2); }
+.calendar__swatch--level-0 { background: var(--color-cal-level-0); } .calendar__swatch--level-1 { background: var(--color-cal-level-1); }
+.calendar__swatch--level-2 { background: var(--color-cal-level-2); } .calendar__swatch--level-3 { background: var(--color-cal-level-3); }
+.calendar__swatch--level-4 { background: var(--color-cal-level-4); }
+.calendar__swatch--future  { background: var(--color-border); opacity: .5; }
+
+/* ---------- Sub-page header ---------------------------------------------- */
+.page-header--simple { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.habits__empty { padding-block: var(--space-6); }
+.habit__action[aria-busy="true"] { cursor: progress; }
+
+/* ---------- Select + search fields --------------------------------------- */
+.search { position: relative; }
+.search__icon { position: absolute; inset-inline-start: var(--space-3); top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--color-text-secondary); }
+.search__input { padding-inline-start: var(--space-10); padding-inline-end: var(--space-10); }
+.search__input::-webkit-search-cancel-button { display: none; }
+.search__clear { position: absolute; inset-inline-end: 0; top: 0; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.toolbar__search { flex: 1 1 var(--layout-card-min-width); }
+.toolbar__filter { flex: 0 1 var(--layout-card-min-width); min-width: 0; }
+.habit-list { --habit-row-bg: var(--color-background); }
+
+/* ---------- Progress page: per-habit completion --------------------------- */
+.habit-rates { display: flex; flex-direction: column; gap: var(--space-1); }
+.habit-rates__list { display: flex; flex-direction: column; gap: var(--space-4); padding-block-start: var(--space-4); }
+.rate { display: grid; grid-template-columns: var(--habit-symbol-size) minmax(0, 1fr); align-items: center; gap: var(--habit-row-gap); }
+.rate__head { display: flex; justify-content: space-between; gap: var(--space-3); margin-block-end: var(--space-2); }
+.rate__value { color: var(--color-secondary); }
+
+/* ---------- Calendar page ------------------------------------------------- */
+.month--page { max-width: calc(var(--layout-card-min-width) * 2); }
+
+/* ---------- Dialog (Add Habit) -------------------------------------------- */
+.dialog {
+  width: min(480px, calc(100% - var(--space-10)));      /* [INFERRED] width */
+  padding: 0; margin: auto;
+  background: var(--color-surface); color: var(--color-text-main);
+  border: var(--border-card); border-radius: var(--radius-card); box-shadow: var(--shadow-raised);
+}
+.dialog::backdrop { background: var(--color-scrim); }
+.dialog__form { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--card-padding); }
+.dialog__header { display: flex; align-items: center; justify-content: space-between; }
+.dialog__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.dialog__footer { display: flex; justify-content: flex-end; gap: var(--space-2); }
+
+/* ---------- Settings ---------------------------------------------------------- */
+.settings-card { display: flex; flex-direction: column; gap: var(--space-4); }
+.settings-message { margin: 0; }
+.dialog--confirm { width: min(420px, calc(100% - var(--space-10))); }
+
+/* ---------- Profile ---------------------------------------------------------- */
+.avatar--xl { --avatar-size: var(--space-16); font-size: var(--text-h3-size); line-height: var(--text-h3-line); }   /* 64px [INFERRED] */
+.profile-hero { display: flex; align-items: center; gap: var(--space-5); }
+.profile-hero__text { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.profile-hero__text h2 { overflow-wrap: anywhere; }
+.settings-link { display: flex; align-items: center; gap: var(--space-4); color: inherit; }
+.settings-link__icon { display: grid; place-items: center; width: var(--avatar-medium); height: var(--avatar-medium); border-radius: 50%; background: var(--color-habit-symbol-bg); color: var(--color-secondary); flex: none; }
+.settings-link__text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.settings-link__chevron { color: var(--color-text-secondary); }
+.chip--choice { display: inline-flex; align-items: center; gap: var(--space-2); }
+.account[aria-current="page"] { background: var(--color-accent); border-radius: var(--radius-control); }
+.account-card__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
+.account-card__heading > div { display: flex; flex-direction: column; gap: var(--space-1); }
+.account-card__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.dialog--auth { width: min(420px, calc(100% - var(--space-10))); }
+
+/* ---------- Authentication ------------------------------------------------ */
+.auth-gate { min-height: 100vh; display: grid; place-items: center; padding: var(--layout-inset); }
+.auth-gate__panel { width: min(100%, 420px); display: flex; flex-direction: column; gap: var(--space-6); padding: clamp(var(--space-6), 6vw, var(--space-10)); background: var(--color-surface); border: var(--border-card); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+.auth-gate__brand { align-self: flex-start; }
+.auth-gate__intro { display: flex; flex-direction: column; gap: var(--space-2); }
+.auth-gate__form { --stack-gap: var(--space-4); }
+.auth-gate__submit { width: 100%; margin-block-start: var(--space-2); }
+.auth-gate__switch { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-1); }
+.auth-gate__switch .link-action { min-height: 0; }

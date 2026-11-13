@@ -1,0 +1,94 @@
+/* ==========================================================================
+   RESPONSIVE — follows the two Figma references, not a scaled desktop.
+     Mobile  (390 reference): single column, 20px inset, 88px bottom nav
+     Desktop (1440 reference): 232px rail + content, 40px inset, 24px gutter
+   Literal breakpoints (CSS cannot use variables in @media):
+     tablet >= 768px, desktop >= 1200px   [VERIFY]
+   ========================================================================== */
+
+/* Tablet and up: cards wrap by minimum width instead of fixed 2 columns */
+@media (min-width: 768px) {
+  .card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(var(--layout-card-min-width), 1fr));
+  }
+}
+
+/* Desktop: rail replaces bottom nav */
+@media (min-width: 1200px) {
+  :root {
+    --layout-inset:  var(--space-10);  /* 40px */
+    --layout-gutter: var(--space-6);   /* 24px */
+    --card-padding:  var(--space-6);   /* 24px */
+  }
+
+  .app-shell { display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); }
+  .sidebar   { display: block; position: sticky; top: 0; height: 100vh; }
+  .bottom-nav { display: none; }
+  .app-main  { padding-block-end: var(--layout-inset); }  /* no bottom nav to clear */
+
+  /* Desktop heading uses H1 */
+  .page-title { font-size: var(--text-h1-size); line-height: var(--text-h1-line); font-weight: var(--text-h1-weight); }
+}
+
+/* ==========================================================================
+   DASHBOARD — desktop composition (>= 1200px)
+   ========================================================================== */
+@media (min-width: 1200px) {
+  :root { --chart-track-height: 116px; --brand-mark-size-mobile: var(--brand-mark-size); }
+
+  .sidebar { display: flex; }
+  .sidebar__nav { flex: none; }
+  .sidebar__footer { margin-block-start: auto; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-5); }
+  .sidebar__section-label { padding-block-end: var(--space-2); }
+
+  .motto { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4); background: var(--color-accent); border-radius: var(--radius-card); margin-block-end: var(--space-4); }
+  .motto__icon { color: var(--color-primary); margin-block-end: var(--space-2); }
+  .motto__title { font-size: var(--text-body-size); line-height: var(--text-label-line); font-weight: var(--font-weight-semibold); }
+  .motto__text { font-size: var(--text-caption-size); line-height: var(--text-caption-line); color: var(--color-text-secondary); }
+  .account { display: flex; align-items: center; gap: var(--space-3); padding-block-start: var(--space-4); margin-block-start: var(--space-2); border-block-start: var(--border-card); }
+  .account__text { flex: 1; min-width: 0; }
+  .account__name { font-size: var(--text-label-size); line-height: var(--text-label-line); font-weight: var(--font-weight-semibold); }
+  .account__type { font-size: var(--text-caption-size); line-height: var(--text-caption-line); color: var(--color-text-secondary); }
+  .account__chevron { color: var(--color-text-secondary); }
+
+  .wordmark { font-size: var(--text-h2-size); line-height: var(--text-h2-line); }
+  .brand { gap: var(--space-3); }
+  .page-header { display: flex; }
+
+  .dashboard-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--layout-gutter); align-items: start; }
+  .dashboard-layout__col { display: flex; flex-direction: column; gap: var(--section-gap); }
+  .habits, .week, .streak-card, .achievements { order: 0; }
+
+  /* Today's Habits becomes one card */
+  .habits { padding: var(--card-padding); background: var(--color-surface); border: var(--border-card); border-radius: var(--radius-card); gap: var(--space-4); }
+  .habits__header { gap: var(--space-3); }
+  .habits__header .text-h3 { margin-inline-end: 0; }
+  .habits__add { margin-inline-start: auto; }
+  .habits__panel { background: none; border: 0; border-radius: 0; padding: 0; }
+  .habits__summary { margin-block-end: var(--space-2); }
+  .habits .habit, .habit-list .habit { --habit-row-bg: var(--color-background); border-color: transparent; }   /* soft grey row inside the white card, as in the reference */
+  .habits__footer { padding-block-start: var(--space-2); }
+
+  /* Achievements becomes one card with three tiles */
+  .achievements { padding: var(--card-padding); background: var(--color-surface); border: var(--border-card); border-radius: var(--radius-card); }
+  .achievements__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .achievement--earned { background: var(--color-accent); border-color: transparent; }
+  .achievement__icon { width: auto; height: auto; background: transparent; justify-content: start; }
+  .achievement__earned-mark { display: block; color: var(--color-primary); }
+
+  /* Weekly: title + more on row 1, range + average on row 2 */
+  .week__header { grid-template-columns: 1fr auto; grid-template-areas: "title more" "range average"; }
+  .week__more { margin: calc(var(--space-3) * -1) calc(var(--space-3) * -1) 0 0; }
+  .week { gap: var(--space-5); }
+}
+
+/* ==========================================================================
+   ACHIEVEMENTS (tablet and desktop)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .achv-top  { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .achv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+  .achv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

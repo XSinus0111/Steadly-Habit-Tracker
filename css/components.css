@@ -1,0 +1,283 @@
+/* ==========================================================================
+   COMPONENTS — buttons, cards, fields, navigation.
+   Naming: BEM-like  .block, .block__element, .block--modifier
+   All values come from variables.css.
+   ========================================================================== */
+
+/* ---------- Button ------------------------------------------------------
+   Variants: --primary | --secondary | --ghost
+   States:   default, hover, active, focus-visible, disabled
+   Hover/active DEEPER FILLS are [MISSING] in Figma, so primary has none yet. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-gap);
+  min-height: var(--button-height);
+  padding-inline: var(--button-padding-x);
+  border: var(--border-width-control) solid transparent;
+  border-radius: var(--radius-control);
+  font-size: var(--text-label-size);
+  line-height: var(--text-label-line);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+  position: relative;
+}
+/* Visible height is 38px; the clickable area still reaches 44px. */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc((var(--button-height) - var(--button-hit-area)) / 2);
+}
+.btn .icon { width: var(--button-icon-size); height: var(--button-icon-size); }
+
+.btn--primary   { background: var(--color-secondary); color: var(--color-on-secondary); }
+.btn--secondary { background: var(--color-surface);   color: var(--color-secondary); border-color: var(--color-secondary); }
+.btn--ghost     { background: transparent;            color: var(--color-secondary); }
+
+.btn--secondary:hover, .btn--ghost:hover { background: var(--color-hover-tint); }  /* [PROVISIONAL] */
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  background: var(--color-disabled-bg);        /* [PROVISIONAL] */
+  color: var(--color-disabled-fg);
+  border-color: transparent;
+  cursor: not-allowed;
+}
+
+/* ---------- Card -------------------------------------------------------- */
+.card {
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--card-padding);
+}
+.card--compact { padding: var(--space-4); }
+.card--accent  { background: var(--color-accent); border-color: transparent; }
+
+/* ---------- Form field --------------------------------------------------
+   Anatomy: label, control, help text. States: default, focus, filled,
+   error, disabled. Visual size of checkbox/toggle is [MISSING]; not built. */
+.field { display: flex; flex-direction: column; gap: var(--space-1); }
+
+.field__label { font-size: var(--text-label-size); line-height: var(--text-label-line); font-weight: var(--text-label-weight); }
+.field__help  { font-size: var(--text-caption-size); line-height: var(--text-caption-line); color: var(--color-text-secondary); }
+.field__error { font-size: var(--text-caption-size); line-height: var(--text-caption-line); color: var(--color-error); }
+
+.input {
+  width: 100%;
+  min-height: var(--input-height);
+  padding-inline: var(--space-3);                 /* [MISSING] horizontal padding; 12px is the spacing-scale step used for inline gaps */
+  background: var(--color-surface);
+  border: var(--border-width-control) solid var(--color-control-border);
+  border-radius: var(--radius-control);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line);
+  color: var(--color-text-main);
+}
+.input::placeholder { color: var(--color-text-secondary); } /* essential hint: not the muted token */
+.input:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }
+.input[aria-invalid="true"] { border-color: var(--color-error); }
+.input:disabled { background: var(--color-disabled-bg); color: var(--color-disabled-fg); cursor: not-allowed; } /* [PROVISIONAL] */
+
+/* ---------- Navigation: items shared by sidebar + bottom nav ------------
+   Selected state: tint + secondary foreground. Disabled: muted, inert.    */
+.nav-item {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+  color: var(--color-text-secondary);
+  font-size: var(--text-label-size);
+  line-height: var(--text-label-line);
+  font-weight: var(--text-label-weight);
+  border-radius: var(--radius-control);
+}
+.nav-item:hover { background: var(--color-hover-tint); }                 /* [PROVISIONAL] */
+.nav-item[aria-current="page"] { background: var(--color-accent); color: var(--color-secondary); font-weight: var(--font-weight-semibold); }
+.nav-item[aria-disabled="true"] { color: var(--color-disabled-fg); pointer-events: none; }
+
+/* Desktop sidebar rail (232px, shown ≥1200px) */
+.sidebar {
+  display: none;
+  flex-direction: column;
+  width: var(--sidebar-width);
+  background: var(--color-surface);
+  border-inline-end: var(--border-card);
+}
+.sidebar__brand { padding: var(--space-8) var(--space-5) var(--space-6); }
+.sidebar__section-label { padding-inline: var(--space-5); font-size: var(--text-caption-size); line-height: var(--text-caption-line); font-weight: var(--text-label-weight); color: var(--color-text-secondary); }
+.sidebar__list { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-2) var(--space-3); }
+.sidebar .nav-item, .sidebar__footer .nav-item { gap: var(--space-3); padding-inline: var(--space-3); min-height: var(--nav-item-height); }
+.sidebar__nav { padding-block-start: var(--space-3); }
+.nav-item__dot { display: none; margin-inline-start: auto; width: var(--dot-size); height: var(--dot-size); border-radius: 50%; background: var(--color-primary); }
+
+/* Mobile bottom nav: five equal destinations, fixed 88px */
+.bottom-nav {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 10;
+  height: var(--bottom-nav-height);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
+  padding: var(--space-2) var(--space-2) max(var(--space-5), env(safe-area-inset-bottom)); /* 20px bottom inset [VERIFY] */
+  background: var(--color-surface);
+  border-block-start: var(--border-card);
+}
+.bottom-nav .nav-item {
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line);
+  min-width: var(--target-min);
+}
+.bottom-nav .nav-item[aria-current="page"] { background: transparent; } /* mobile: foreground only; selected container not specified */
+
+/* ---------- Icon button (bell, calendar arrows, more) ------------------- */
+.icon-btn {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--target-min); height: var(--target-min);
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-control);
+  color: var(--color-text-secondary);
+}
+.icon-btn:hover { background: var(--color-hover-tint); }   /* [PROVISIONAL] */
+.icon-btn--ghost { background: transparent; border-color: transparent; }
+.icon-btn__dot {
+  position: absolute; top: var(--space-3); right: var(--space-3);
+  width: var(--dot-size); height: var(--dot-size);
+  border-radius: 50%; background: var(--color-primary);
+}
+
+/* ---------- Avatar ------------------------------------------------------ */
+.avatar {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: var(--avatar-size, var(--avatar-medium)); height: var(--avatar-size, var(--avatar-medium));
+  border-radius: 50%;
+  background: var(--color-accent); color: var(--color-secondary);
+  font-size: var(--text-label-size); line-height: var(--text-label-line); font-weight: var(--font-weight-semibold);
+}
+
+/* ---------- Badge ------------------------------------------------------- */
+.badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: var(--space-6); padding-inline: var(--space-2);
+  border-radius: var(--radius-small);
+  background: var(--color-border);                 /* [PROVISIONAL] neutral pill */
+  color: var(--color-text-secondary);
+  font-size: var(--text-caption-size); line-height: var(--text-caption-line); font-weight: var(--font-weight-medium);
+}
+.badge--positive { background: var(--color-accent); color: var(--color-secondary); }
+
+/* ---------- Progress bar ------------------------------------------------ */
+.progress {
+  position: relative;
+  height: var(--progress-height);
+  border-radius: var(--radius-pill);
+  background: var(--color-progress-track);
+  overflow: hidden;
+}
+.progress--on-accent { background: var(--color-progress-track-on-accent); }
+/* The fill is always full width and slides in from the left, so only `transform` animates. */
+.progress__fill {
+  height: 100%; width: 100%;
+  background: var(--color-primary);
+  border-radius: var(--radius-pill);
+  transform: translateX(calc((var(--value, 0) - 100) * 1%));
+}
+
+/* ---------- Text link with optional arrow -------------------------------- */
+.link-action {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: var(--target-min);
+  color: var(--color-secondary);
+  font-size: var(--text-label-size); line-height: var(--text-label-line); font-weight: var(--font-weight-semibold);
+}
+.link-action:hover { text-decoration: underline; }
+
+/* ---------- Brand -------------------------------------------------------- */
+.brand { display: inline-flex; align-items: center; gap: var(--space-2); }
+.brand__mark {
+  display: grid; place-items: center;
+  width: var(--brand-mark-size-mobile); height: var(--brand-mark-size-mobile);
+  border-radius: var(--radius-control);       /* [INFERRED] */
+  background: var(--color-primary); color: var(--color-on-primary);   /* logo asset not supplied: Lucide sprout approximation */
+}
+.brand__mark .icon { width: 60%; height: 60%; }
+
+/* ---------- Dropdown (design system 08.4) -------------------------------- */
+.dropdown { position: relative; }
+.dropdown__trigger {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+  text-align: start; cursor: pointer;
+}
+.dropdown__value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dropdown__chevron { color: var(--color-text-secondary); }
+.dropdown__menu {
+  position: absolute; inset-inline: 0; top: calc(100% + var(--space-1)); z-index: 30;
+  display: flex; flex-direction: column; padding: var(--space-1);
+  background: var(--color-surface); border: var(--border-card); border-radius: var(--radius-control); box-shadow: var(--shadow-raised);
+  /* closed by default; opened with [data-open] so it can animate */
+  opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-4px) scale(0.98); transform-origin: top;
+}
+.dropdown__option {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+  min-height: var(--target-min); padding-inline: var(--space-3); border-radius: var(--radius-small); cursor: pointer;
+  font-size: var(--text-body-size); line-height: var(--text-body-line);
+}
+.dropdown__option:hover, .dropdown__option:focus-visible { background: var(--color-accent); outline: none; }
+.dropdown__option[aria-selected="true"] { color: var(--color-secondary); font-weight: var(--font-weight-semibold); }
+.dropdown__check { visibility: hidden; color: var(--color-secondary); }
+.dropdown__option[aria-selected="true"] .dropdown__check { visibility: visible; }
+.dropdown[data-open] .dropdown__menu { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+.dropdown[data-open] .dropdown__chevron { transform: rotate(180deg); }
+
+.nav-item[aria-current="page"] .nav-item__dot { display: block; }
+.app-main:focus { outline: none; }   /* <main> is focused after a route change, for screen readers and keyboards */
+
+/* ---------- Popover + menu ---------------------------------------------- */
+.popover { position: relative; display: inline-flex; }
+.popover__panel {
+  position: absolute; z-index: 40; top: calc(100% + var(--space-1)); inset-inline-end: 0; min-width: 200px;
+  padding: var(--space-1); background: var(--color-surface); border: var(--border-card); border-radius: var(--radius-control); box-shadow: var(--shadow-raised);
+  opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-4px) scale(0.98); transform-origin: top right;
+}
+.popover[data-open] .popover__panel { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+.popover[data-flip] .popover__panel { top: auto; bottom: calc(100% + var(--space-1)); transform-origin: bottom right; }
+.menu { list-style: none; }
+.menu__item {
+  display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: var(--target-min); padding-inline: var(--space-3);
+  border-radius: var(--radius-small); text-align: start; color: var(--color-text-main);
+  font-size: var(--text-body-size); line-height: var(--text-body-line);
+}
+.menu__item .icon { color: var(--color-text-secondary); }
+.menu__item:hover, .menu__item:focus-visible { background: var(--color-accent); outline: none; }
+.menu__item--danger, .menu__item--danger .icon { color: var(--color-error); }
+.menu__item--danger:hover, .menu__item--danger:focus-visible { background: color-mix(in srgb, var(--color-error) 8%, var(--color-surface)); }
+
+/* ---------- Notifications panel ------------------------------------------ */
+.notif-panel { width: min(340px, calc(100vw - 2 * var(--layout-inset))); padding: 0; }
+.notif-panel__head { display: flex; align-items: center; justify-content: space-between; padding: var(--space-1) var(--space-4); border-block-end: var(--border-card); min-height: var(--target-min); }
+.notif-list { max-height: min(360px, 60vh); overflow-y: auto; list-style: none; }
+.notif { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-3); padding: var(--space-3) var(--space-4); }
+.notif + .notif { border-block-start: var(--border-card); }
+.notif.is-unread { background: color-mix(in srgb, var(--color-accent) 60%, var(--color-surface)); }
+.notif__icon { display: grid; place-items: center; width: var(--avatar-small); height: var(--avatar-small); border-radius: 50%; background: var(--color-habit-symbol-bg); color: var(--color-secondary); }
+.notif__title { font-size: var(--text-label-size); line-height: var(--text-label-line); font-weight: var(--font-weight-semibold); }
+.notif__text, .notif__time, .notif-empty { font-size: var(--text-caption-size); line-height: var(--text-caption-line); color: var(--color-text-secondary); }
+.notif-empty { padding: var(--space-6) var(--space-4); text-align: center; }
+
+/* ---------- Destructive buttons ------------------------------------------- */
+.btn--danger { background: var(--color-error); color: var(--color-on-error); }
+.btn--danger:hover:not(:disabled) { background: var(--color-error-hover); }
+.btn--danger-outline { background: var(--color-surface); color: var(--color-error); border-color: var(--color-error); }
+.btn--danger-outline:hover:not(:disabled) { background: color-mix(in srgb, var(--color-error) 8%, var(--color-surface)); }
+input:focus-visible + .btn { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }   /* file input hidden behind its label button */
+.account { display: flex; color: inherit; }

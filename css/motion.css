@@ -1,0 +1,149 @@
+/* ==========================================================================
+   MOTION. Every rule here has a purpose: feedback, continuity or orientation.
+   Only opacity / transform are animated, apart from short color transitions.
+   reset.css switches all of it off for prefers-reduced-motion.
+   ========================================================================== */
+
+/* ---------- Keyframes ---------------------------------------------------- */
+@keyframes rise-in   { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in   { from { opacity: 0; } }
+@keyframes fade-out  { to { opacity: 0; } }
+@keyframes dialog-in  { from { opacity: 0; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes dialog-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(8px) scale(0.97); } }
+@keyframes pop        { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes check-pop  { 0% { transform: scale(0.6); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@keyframes check-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes row-flash  { from { background-color: var(--color-accent); } to { background-color: var(--habit-row-bg); } }
+@keyframes xp-pop     { 0% { opacity: 0; transform: translateY(6px) scale(0.9); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-22px); } }
+@keyframes sheen      { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes glow-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 45%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+@keyframes slide-next { from { opacity: 0; transform: translateX(16px); } }
+@keyframes slide-prev { from { opacity: 0; transform: translateX(-16px); } }
+@keyframes toast-in   { from { opacity: 0; transform: translateY(var(--toast-from)) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes toast-out  { to { opacity: 0; transform: translateY(var(--toast-from)) scale(0.97); } }
+@keyframes badge-reveal { from { opacity: 0; transform: scale(0.4) rotate(-14deg); } to { opacity: 1; transform: none; } }
+@keyframes ring-out   { 0% { opacity: 0.8; transform: scale(0.9); } 100% { opacity: 0; transform: scale(1.5); } }
+@keyframes burst      { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.4); } }
+@keyframes bump       { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes shimmer    { from { transform: translateX(-120%); } to { transform: translateX(120%); } }
+
+/* ---------- Page entrance: a short, staggered rise (first load of a page only) ---------- */
+.is-entering .reveal { animation: rise-in var(--dur-entrance) var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * var(--stagger)); }
+.is-entering .nav-item__dot { animation: pop var(--dur-slow) var(--ease-spring) 300ms backwards; }
+.is-entering .calendar__cell { animation: rise-in 300ms var(--ease-out) backwards; animation-delay: calc(200ms + var(--n, 0) * 10ms); }
+
+/* ---------- Cards: color changes everywhere, lift only where hover exists ---------- */
+.card, .achievement, .achv-card, .streak-card, .hero-card {
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .stat-card:hover, .week:hover, .month:hover, .level-card:hover, .habit-rates:hover, .xp-rules:hover, .streak-card:hover, .achievement:hover, .achv-card:hover {
+    transform: translateY(var(--lift));
+    box-shadow: var(--shadow-hover);
+    border-color: color-mix(in srgb, var(--color-primary) 35%, var(--color-border));
+  }
+  .achv-card--locked:hover { border-color: color-mix(in srgb, var(--color-text-muted) 40%, transparent); }
+}
+.achv-card:active, .achievement:active { transform: scale(0.985); }                  /* press feedback, also on touch */
+
+/* ---------- Buttons and controls ---------------------------------------------- */
+.btn, .icon-btn, .nav-item, .chip, .link-action {
+  transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out),
+              box-shadow var(--dur-base) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.btn--primary:hover:not(:disabled)  { background: var(--color-secondary-hover); }
+.btn--primary:active:not(:disabled) { background: var(--color-secondary-active); }
+.btn:active:not(:disabled), .icon-btn:active, .chip:active, .nav-item:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover:not(:disabled) { box-shadow: var(--shadow-hover); transform: translateY(-1px); }
+  .btn--primary:active:not(:disabled) { transform: scale(0.97); }
+  .chip:hover { border-color: var(--color-secondary); }
+}
+.link-action .icon { transition: transform var(--dur-base) var(--ease-out); }
+.link-action:hover .icon { transform: translateX(3px); }
+
+.input { transition: border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out); }
+.input:focus-visible { border-color: var(--color-secondary); }
+.input[aria-invalid="true"] { animation: none; }
+
+.dropdown__menu { transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base); }
+.dropdown[data-open] .dropdown__menu { transition-delay: 0s; }
+.dropdown__chevron { transition: transform var(--dur-base) var(--ease-out); }
+
+/* ---------- Navigation: animated active indicator ------------------------------ */
+.nav-item { position: relative; }
+.nav-item::before { content: ""; position: absolute; border-radius: var(--radius-pill); background: var(--color-primary); transition: transform var(--dur-slow) var(--ease-spring), opacity var(--dur-base); opacity: 0; }
+.sidebar .nav-item::before { inset-inline-start: 0; top: 28%; bottom: 28%; width: 3px; transform: scaleY(0); }
+.sidebar .nav-item[aria-current="page"]::before { opacity: 1; transform: scaleY(1); }
+.sidebar .nav-item:not([aria-current]):hover::before { opacity: 0.5; transform: scaleY(0.5); }
+.bottom-nav .nav-item::before { top: 0; inset-inline: 32%; height: 3px; transform: scaleX(0); }
+.bottom-nav .nav-item[aria-current="page"]::before { opacity: 1; transform: scaleX(1); }
+.is-entering .sidebar .nav-item[aria-current="page"]::before { animation: pop var(--dur-slow) var(--ease-spring) 250ms backwards; }
+
+/* ---------- Habit completion ---------------------------------------------------- */
+.habit__check { transition: background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+.habit__action:active .habit__check { transform: scale(0.88); }
+@media (hover: hover) { .habit__action:hover .habit__check { border-color: var(--color-secondary); } }
+.habit--just-done { animation: row-flash 700ms var(--ease-out); }
+.habit--just-done .habit__check { animation: check-pop 420ms var(--ease-spring); }
+.habit--just-done .habit__check .icon { animation: check-draw 320ms var(--ease-out) 80ms backwards; }
+.xp-pop { position: absolute; inset-inline-end: var(--space-4); top: calc(var(--space-1) * -1); z-index: 2; pointer-events: none; font-size: var(--text-caption-size); line-height: var(--text-caption-line); font-weight: var(--font-weight-semibold); color: var(--color-secondary); animation: xp-pop 900ms var(--ease-out) forwards; }
+
+/* ---------- Progress: fills slide (see components.css); 100% gets a flourish ----- */
+.progress__fill { transition: transform var(--dur-progress) var(--ease-out); will-change: transform; }
+.ring__fill { transition: stroke-dashoffset var(--dur-progress) var(--ease-out); }
+.week-chart__fill { transition: transform var(--dur-progress) var(--ease-out), background-color var(--dur-base) var(--ease-out); will-change: transform; }
+.progress.is-complete { animation: glow-pulse 900ms var(--ease-out) 1; }
+.progress.is-complete::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent); animation: sheen 900ms var(--ease-in-out) 1; }
+.ring.is-complete { animation: glow-pulse 900ms var(--ease-out) 1; }
+
+/* ---------- Weekly chart: hover / focus / selected ------------------------------- */
+.chart-tip {
+  position: absolute; bottom: 100%; inset-inline-start: 50%; z-index: 5; margin-block-end: var(--space-1);
+  display: flex; flex-direction: column; gap: 2px; white-space: nowrap; pointer-events: none;
+  padding: var(--space-2) var(--space-3); background: var(--color-surface); border: var(--border-card); border-radius: var(--radius-control); box-shadow: var(--shadow-raised);
+  font-size: var(--text-caption-size); line-height: var(--text-caption-line); color: var(--color-text-secondary);
+  opacity: 0; visibility: hidden; transform: translate(-50%, 4px);
+  transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
+}
+.chart-tip strong { color: var(--color-text-main); font-weight: var(--font-weight-semibold); }
+.week-chart__day:first-child .chart-tip { inset-inline-start: 0; transform: translate(0, 4px); }
+.week-chart__day:last-child .chart-tip { inset-inline-start: auto; inset-inline-end: 0; transform: translate(0, 4px); }
+.week-chart__day.is-selected .chart-tip, .week-chart__hit:focus-visible ~ .chart-tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
+.week-chart__day:first-child.is-selected .chart-tip, .week-chart__day:first-child .week-chart__hit:focus-visible ~ .chart-tip,
+.week-chart__day:last-child.is-selected .chart-tip, .week-chart__day:last-child .week-chart__hit:focus-visible ~ .chart-tip { transform: translate(0, 0); }
+@media (hover: hover) and (pointer: fine) {
+  .week-chart__day:hover .chart-tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
+  .week-chart__day:first-child:hover .chart-tip, .week-chart__day:last-child:hover .chart-tip { transform: translate(0, 0); }
+  .week-chart__hit:hover .week-chart__fill { background: var(--green-400); }
+  .week-chart__day--today .week-chart__hit:hover .week-chart__fill { background: var(--color-secondary); }
+}
+.week-chart__day.is-selected .week-chart__track { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.week-chart__day.is-selected .week-chart__value { color: var(--color-secondary); font-weight: var(--font-weight-semibold); }
+
+/* ---------- Calendar month switch ------------------------------------------------ */
+.calendar__grid--next { animation: slide-next var(--dur-slow) var(--ease-out) backwards; }
+.calendar__grid--prev { animation: slide-prev var(--dur-slow) var(--ease-out) backwards; }
+
+/* ---------- Dialogs: fade + scale in and out ------------------------------------- */
+.dialog { overflow: visible; }                           /* lets dropdown menus extend past the dialog edge */
+.dialog[open] { animation: dialog-in var(--dur-slow) var(--ease-out); }
+.dialog[open]::backdrop { animation: fade-in var(--dur-slow) var(--ease-out); }
+.dialog[data-closing] { animation: dialog-out var(--dur-base) var(--ease-in-out) forwards; }
+.dialog[data-closing]::backdrop { animation: fade-out var(--dur-base) var(--ease-in-out) forwards; }
+
+/* ---------- Unlock / level-up notification --------------------------------------- */
+.toast { animation: toast-in var(--dur-slow) var(--ease-out); }
+.toast.is-out { animation: toast-out 260ms var(--ease-in-out) forwards; }
+.toast__badge { animation: badge-reveal 700ms var(--ease-spring) 120ms backwards; }
+.toast__badge::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--rarity-color); opacity: 0; animation: ring-out 1100ms ease-out 250ms 2; }
+.toast__xp { animation: bump 500ms var(--ease-spring) 500ms backwards; }
+.toast__burst i { animation: burst 900ms var(--ease-out) forwards; animation-delay: var(--d, 0ms); }
+.achv-card[data-rarity="legendary"]:not(.achv-card--locked) { position: relative; overflow: hidden; }
+.achv-card[data-rarity="legendary"]:not(.achv-card--locked)::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%); animation: shimmer 3.6s var(--ease-in-out) 1s infinite; }
+
+/* ---------- Popovers (⋮ menus, weekly ⋯, notifications) ---------- */
+.popover__panel { transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base); }
+.popover[data-open] .popover__panel { transition-delay: 0s; }
+.menu__item { transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+.menu__item:active { transform: scale(0.98); }

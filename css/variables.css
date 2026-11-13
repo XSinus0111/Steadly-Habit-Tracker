@@ -1,0 +1,248 @@
+/* ==========================================================================
+   STEADILY — DESIGN TOKENS (Design System v1.0)
+   Single source of truth. Never hard-code a value elsewhere that exists here.
+
+   STATUS TAGS
+   [CONFIRMED]  legible in the design system or stated as a rule
+   [INFERRED]   measured from the dashboard screenshots
+   [VERIFY]     read from very small label text; confirm in Figma
+   [PROVISIONAL] maps an unspecified state onto an existing token; replace
+                 when Figma values are provided
+   [MISSING]    not specified/legible. Intentionally left undefined.
+   ========================================================================== */
+
+:root {
+
+  /* ---------- Color: primitive green scale ----------------------------- */
+  --green-50:  #F3FAF5;   /* [VERIFY] */
+  --green-100: #E8F5EE;   /* [CONFIRMED] */
+  --green-300: #A5DEC0;   /* [VERIFY] read from sheet 01 label; matches chart bar color in the dashboards */
+  --green-400: #6EC99A;   /* [CONFIRMED] muted brand token */
+  --green-500: #22A06B;   /* [CONFIRMED] */
+  --green-700: #178B4D;   /* [VERIFY] scale position inferred */
+  /* green-200, 600, 800, 900: [MISSING] hex not legible */
+
+  /* ---------- Color: semantic roles ------------------------------------ */
+  --color-primary:        #22A06B;  /* [CONFIRMED] brand marks, progress fills, decorative accents */
+  --color-secondary:      #178B4D;  /* [CONFIRMED] actions, links, selected foreground (~6.5:1 on white) */
+  --color-accent:         #E8F5EE;  /* [CONFIRMED] soft selection, positive panels, symbols */
+  --color-background:     #F8FAF9;  /* [VERIFY] app canvas */
+  --color-surface:        #FFFFFF;  /* [CONFIRMED] cards, menus, navigation */
+  --color-text-main:      #1F2937;  /* [VERIFY] */
+  --color-text-secondary: #52655B;  /* [CONFIRMED] essential metadata and help text */
+  --color-text-muted:     #889189;  /* [VERIFY] nonessential / decorative only */
+  --color-border:         #E8EDE9;  /* [VERIFY] */
+  --color-success:        #178B4D;  /* [CONFIRMED] pair with a check or label */
+  --color-warning:        #8A5700;  /* [VERIFY] pair with a warning symbol */
+  --color-error:          #B83A3A;  /* [VERIFY] pair with an error message */
+
+  /* Contrast rules [CONFIRMED]: white labels sit on --color-secondary;
+     --color-primary and --green-400 are never small essential text on white. */
+  --color-on-secondary: #FFFFFF;
+
+  /* ---------- Color: state mappings ------------------------------------
+     Figma describes behavior but gives no values for these.              */
+  --color-hover-tint:   var(--color-accent);   /* [PROVISIONAL] secondary/ghost/nav hover ("tint") */
+  --color-disabled-bg:  var(--color-border);   /* [PROVISIONAL] "neutral fill" */
+  --color-disabled-fg:  var(--color-text-muted); /* [PROVISIONAL] "muted text" */
+  --color-control-border: var(--color-border); /* [PROVISIONAL] field border hex not legible */
+  /* --color-secondary-hover / -active (deeper fills): [MISSING]
+     status banner tints (success/warning/error bg): [MISSING] */
+
+  --color-focus-ring:   var(--color-secondary);  /* [VERIFY] dark-green outline */
+  --color-focus-offset: #FFFFFF;                 /* [CONFIRMED] white gap */
+
+  /* ---------- Typography ----------------------------------------------- */
+  --font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-weight-regular:  400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;  /* wordmark only */
+
+  /* size / line-height / weight  — [VERIFY] read from small sheet text */
+  --text-display-size:  40px; --text-display-line:  48px; --text-display-weight:  600;
+  --text-h1-size:       30px; --text-h1-line:       38px; --text-h1-weight:       600;
+  --text-h2-size:       24px; --text-h2-line:       32px; --text-h2-weight:       600;
+  --text-h3-size:       18px; --text-h3-line:       28px; --text-h3-weight:       600;
+  --text-subtitle-size: 16px; --text-subtitle-line: 24px; --text-subtitle-weight: 500;
+  --text-body-size:     14px; --text-body-line:     24px; --text-body-weight:     400;
+  --text-label-size:    13px; --text-label-line:    20px; --text-label-weight:    500;
+  --text-caption-size:  12px; --text-caption-line:  18px; --text-caption-weight:  400;
+  /* letter-spacing: [MISSING]  — none applied */
+
+  /* ---------- Spacing (4px base) [CONFIRMED] --------------------------- */
+  --space-1: 4px;   --space-2: 8px;   --space-3: 12px;  --space-4: 16px;
+  --space-5: 20px;  --space-6: 24px;  --space-8: 32px;  --space-10: 40px;
+  --space-12: 48px; --space-16: 64px;
+
+  /* ---------- Radius [VERIFY] ------------------------------------------ */
+  --radius-small:   6px;
+  --radius-control: 10px;
+  --radius-card:    16px;
+  --radius-feature: 20px;
+  --radius-pill:    9999px;   /* sheet says "Full" */
+
+  /* ---------- Borders & shadows ---------------------------------------- */
+  --border-width:         1px;      /* [CONFIRMED] cards */
+  --border-width-control: 1.5px;    /* [VERIFY] */
+  --border-card: var(--border-width) solid var(--color-border);
+  --focus-ring-width:  2px;         /* [CONFIRMED] */
+  --focus-ring-offset: 2px;         /* [CONFIRMED] */
+  /* Shadow values not reliably legible → no shadow until verified.
+     Tokens exist so components can adopt them without refactoring.       */
+  --shadow-card:   none;            /* [MISSING] Card / quiet */
+  --shadow-raised: 0 8px 24px color-mix(in srgb, var(--green-700) 14%, transparent);   /* [PROVISIONAL] menus, dialogs, toasts */
+
+  /* ---------- Component dimensions ------------------------------------- */
+  --target-min:        44px;        /* [CONFIRMED] every interactive target */
+  --button-height:     38px;        /* [CONFIRMED in dashboards] visible height; sheet 03.2 states 44px: owner chose 38px */
+  --button-hit-area:   44px;        /* [CONFIRMED] touch target, kept via the extended hit area in .btn::before */
+  --button-padding-x:  16px;        /* [CONFIRMED] */
+  --button-gap:         8px;        /* [CONFIRMED] */
+  --button-icon-size:  16px;        /* [CONFIRMED] */
+  --input-height:      44px;        /* [INFERRED] from 44px target rule */
+  --icon-size:         16px;        /* default; only the button icon size is specified */
+  --avatar-small:  32px;  --avatar-medium: 40px;  --avatar-large: 56px;  /* [VERIFY] */
+  --habit-row-height: 84px;  --habit-row-gap: 12px;  --habit-row-inset: 16px;
+  --habit-symbol-size: 48px;     /* per the owner's habit-list reference image (the design system sheet says 40px) */
+  --habit-action-target: 44px;   /* [CONFIRMED] touch target */
+  --habit-row-radius: var(--radius-control);
+
+  /* ---------- Layout --------------------------------------------------- */
+  --sidebar-width:        232px;    /* [CONFIRMED] */
+  --bottom-nav-height:     88px;    /* [CONFIRMED] */
+  --bottom-nav-clearance: 120px;    /* [CONFIRMED] 88 nav + 32 clearance */
+  --layout-desktop-width: 1440px;   /* [CONFIRMED] reference */
+  --layout-mobile-width:   390px;   /* [CONFIRMED] reference */
+  --layout-card-min-width: 240px;   /* [VERIFY] */
+
+
+  /* ---------- Dashboard-specific measurements ---------------------------
+     Measured from the desktop (1440) and mobile (390) dashboard screenshots.
+     The design system sheets do not define these. All [INFERRED].        */
+  --stat-card-gap:        16px;     /* [CONFIRMED] sheet 06.2 "16px gap" + screenshot */
+  --stat-card-padding:    var(--space-5);
+  --nav-item-height:      46px;
+  --brand-mark-size:      36px;     /* desktop; mobile uses --brand-mark-size-mobile */
+  --brand-mark-size-mobile: 28px;
+  --habit-row-height-desktop: 68px; /* 84px (sheet) is the mobile/specimen row */
+  --habit-check-size:     40px;     /* visual circle, per the reference image; hit area stays 44px */
+  --progress-height:       6px;
+  --ring-size-hero:      100px;
+  --ring-stroke:           8px;     /* [VERIFY] sheet 07.2 */
+  --chart-bar-width:      26px;
+  --chart-track-height:  100px;     /* mobile; desktop 116px */
+  --calendar-cell-height: 32px;
+  --calendar-gap:          8px;
+  --dot-size:              6px;
+  --hero-track: rgba(255, 255, 255, 0.3);   /* [INFERRED] ring track and divider on the green hero card */
+  --color-progress-track: var(--color-border);                       /* [PROVISIONAL] */
+  --color-progress-track-on-accent: color-mix(in srgb, var(--green-300) 50%, transparent); /* [PROVISIONAL] */
+  --color-cal-level-0: var(--color-border);          /* [PROVISIONAL] calendar intensity scale: hexes not legible */
+  --color-cal-level-1: var(--green-100);
+  --color-cal-level-2: var(--green-300);
+  --color-cal-level-3: var(--color-primary);
+  --color-cal-level-4: var(--color-secondary);
+
+
+
+  /* ---------- Text/icons that sit ON colored surfaces, and the modal scrim ---------- */
+  --color-on-primary: #FFFFFF;
+  --color-on-error:   #FFFFFF;
+  --color-on-warning: #FFFFFF;
+  --color-on-level-2: var(--color-secondary);        /* calendar: text on the "medium" activity cell */
+  --color-scrim: color-mix(in srgb, #0F1613 40%, transparent);   /* behind dialogs */
+  color-scheme: light;
+
+  /* ---------- Motion ------------------------------------------------------
+     The design system defines no motion, so these are new, deliberately small
+     values. All [PROVISIONAL]. prefers-reduced-motion disables them (reset.css). */
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);      /* decelerate: entrances, fills */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);    /* tiny overshoot: check marks, badges */
+  --dur-fast:   120ms;     /* hover / press feedback */
+  --dur-base:   200ms;     /* color and elevation changes */
+  --dur-slow:   320ms;     /* dialogs, menus */
+  --dur-entrance: 480ms;   /* content appearing */
+  --dur-progress: 800ms;   /* bars and rings filling */
+  --stagger: 60ms;         /* delay between siblings */
+  --lift: -2px;            /* hover elevation */
+
+  /* Interaction colors that were MISSING in the design system. Derived from --color-secondary. */
+  --color-secondary-hover:  color-mix(in srgb, var(--color-secondary), black 10%);   /* [PROVISIONAL] */
+  --color-secondary-active: color-mix(in srgb, var(--color-secondary), black 18%);   /* [PROVISIONAL] */
+  --shadow-hover: 0 8px 24px color-mix(in srgb, var(--green-700) 12%, transparent);  /* [PROVISIONAL] hover elevation */
+
+
+  /* ---------- Habit list (owner's reference image). All [PROVISIONAL]: derived from existing tokens. */
+  --color-habit-symbol-bg: color-mix(in srgb, var(--green-300) 55%, var(--color-surface));   /* light mint circle behind the icon */
+  --color-habit-done:      color-mix(in srgb, var(--color-secondary), black 14%); /* filled check */
+  --color-on-habit-done:   #FFFFFF;
+  --color-habit-todo-bg:   var(--color-border);                                  /* grey check, not done yet */
+  --color-error-hover:     color-mix(in srgb, var(--color-error), black 12%);
+
+  /* ---------- Achievement rarity -------------------------------------------
+     Built only from the existing palette. Rarity is also shown as text and as
+     1-5 pips, never by color alone.                                          */
+  --rarity-common:    var(--color-text-secondary);
+  --rarity-uncommon:  var(--green-400);
+  --rarity-rare:      var(--color-primary);
+  --rarity-epic:      var(--color-secondary);
+  --rarity-legendary: var(--color-warning);
+  --rarity-color: var(--rarity-common);               /* overridden per card */
+  --glow-color: color-mix(in srgb, var(--rarity-color) 35%, transparent);
+
+  /* Responsive tokens — mobile values by default; responsive.css overrides.
+     Desktop: inset 40 / gutter 24 / card padding 24.
+     Mobile:  inset 20 / gutter 16 / card padding 20.   [VERIFY inset+gutter] */
+  --layout-inset:  var(--space-5);
+  --layout-gutter: var(--space-4);
+  --card-padding:  var(--space-5);
+  --section-gap:   var(--space-6);
+
+  /* Breakpoints [VERIFY]. CSS cannot read variables inside @media, so these
+     are documentation only; responsive.css repeats the literal values.
+       mobile  : < 768px
+       tablet  : 768px – 1199px
+       desktop : >= 1200px                                                */
+  --bp-tablet:  768px;
+  --bp-desktop: 1200px;
+}
+
+
+/* ==========================================================================
+   DARK THEME  (set by js/prefs.js and the inline script in every <head>:  <html data-theme="dark">)
+   The design system defines no dark palette, so every value below is [PROVISIONAL]: derived from the
+   brand greens, with text/background pairs chosen for readable contrast. Replace with Figma values when available.
+   ========================================================================== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --green-50:  #12201A;
+  --green-100: #1B2D24;
+  --green-300: #2F7D5A;
+  --green-400: #3FA878;
+  --green-700: #4CC38A;
+
+  --color-secondary:      #4CC38A;     /* links, selected text, filled buttons */
+  --color-on-secondary:   #08130E;
+  --color-accent:         #1B2D24;
+  --color-background:     #0D1411;
+  --color-surface:        #141D19;
+  --color-text-main:      #E6EEE9;
+  --color-text-secondary: #A3B3AA;
+  --color-text-muted:     #7B8A82;
+  --color-border:         #25322C;
+  --color-success:        #4CC38A;
+  --color-warning:        #E0A24A;
+  --color-error:          #F0807A;
+  --color-on-warning:     #1B1204;
+  --color-on-error:       #1A0907;
+  --color-on-level-2:     #F3FAF5;
+  --color-habit-done:     #2E9B68;
+  --color-scrim:          rgba(0, 0, 0, 0.6);
+  --color-focus-offset:   var(--color-surface);
+
+  --shadow-hover:  0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-raised: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
